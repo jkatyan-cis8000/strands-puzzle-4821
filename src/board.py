@@ -1,5 +1,4 @@
 from typing import List, Tuple, Dict, Literal
-from copy import deepcopy
 
 Position = Tuple[int, int]
 Path = List[Position]
@@ -13,24 +12,24 @@ class Board:
         self.size = size
         self.grid: List[List[str]] = [['' for _ in range(size[1])] for _ in range(size[0])]
         self.highlighted: List[List[bool]] = [[False for _ in range(size[1])] for _ in range(size[0])]
-        self.highlight_colors: List[List[Color | None]] = [[None for _ in range(size[1])] for _ in range(size[1])]
-    
+        self.highlight_colors: List[List[Color | None]] = [[None for _ in range(size[1])] for _ in range(size[0])]
+
     def place_letter(self, row: int, col: int, letter: str) -> None:
         if 0 <= row < self.size[0] and 0 <= col < self.size[1]:
             self.grid[row][col] = letter
-    
+
     def get_cell(self, row: int, col: int) -> str:
         if 0 <= row < self.size[0] and 0 <= col < self.size[1]:
             return self.grid[row][col]
         return ''
-    
+
     def is_adjacent(self, pos1: Position, pos2: Position) -> bool:
         r1, c1 = pos1
         r2, c2 = pos2
         if r1 == r2 and c1 == c2:
             return False
         return abs(r1 - r2) <= 1 and abs(c1 - c2) <= 1
-    
+
     def get_neighbors(self, row: int, col: int) -> List[Position]:
         neighbors = []
         for dr in [-1, 0, 1]:
@@ -41,13 +40,13 @@ class Board:
                 if 0 <= nr < self.size[0] and 0 <= nc < self.size[1]:
                     neighbors.append((nr, nc))
         return neighbors
-    
+
     def clear_highlight(self) -> None:
         for row in range(self.size[0]):
             for col in range(self.size[1]):
                 self.highlighted[row][col] = False
                 self.highlight_colors[row][col] = None
-    
+
     def highlight_path(self, path: Path, color: Color) -> None:
         for pos in path:
             row, col = pos
